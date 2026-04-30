@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise! 🎁</title>
+    <style>
+        /* Setting up the birthday vibe */
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background-color: #fff0f6;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #reveal-btn {
+            padding: 25px 50px;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff4081, #7b1fa2);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.4);
+            transition: transform 0.2s;
+        }
+
+        #reveal-btn:active {
+            transform: scale(0.95);
+        }
+
+        #status-text {
+            margin-top: 20px;
+            color: #ff4081;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="reveal-btn">Click for your Surprise! 🎁</button>
+    <div id="status-text">Music started! Opening your surprise... 🎵</div>
+
+    <audio id="bdayMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/odxje4.m4a" type="audio/mp4">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const btn = document.getElementById('reveal-btn');
+        const music = document.getElementById('bdayMusic');
+        const status = document.getElementById('status-text');
+
+        btn.addEventListener('click', function() {
+            // 1. Play the music first
+            music.play().then(() => {
+                // 2. Change the screen once music is confirmed playing
+                btn.style.display = 'none';
+                status.style.display = 'block';
+
+                // 3. Wait a brief moment then open the Canva site in a new tab
+                setTimeout(function() {
+                    window.open("https://dearitsyourbirthday.my.canva.site/", "_blank");
+                    status.innerHTML = "Enjoy the music while you look through! ❤️🎵";
+                }, 1200);
+            }).catch(error => {
+                // If the browser blocks it initially, try a fallback
+                console.log("Music failed, retrying...");
+                window.open("https://dearitsyourbirthday.my.canva.site/", "_blank");
+            });
+        });
+    </script>
+
+</body>
+</html>
